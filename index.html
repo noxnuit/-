@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>겨를의 결</title>
+<meta name="description" content="열네 번의 순간적인 선택으로 나도 몰랐던 나의 결(취향)을 그림으로 보여주는 인터랙티브 아트">
+<meta property="og:title" content="겨를의 결">
+<meta property="og:description" content="스쳐 지나가는 찰나의 선택들 속에서, 나도 몰랐던 나의 결을 발견하는 시간">
+<meta property="og:image" content="images/og.png">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="선택이 쌓일수록 변하는 생성형 이미지"></canvas>
+<div id="grain"></div>
+
+<header id="top">
+ <button id="brand" class="pill" type="button" aria-label="처음으로 돌아가기">겨를의 결</button>
+  <div id="prog" class="pill" role="img" hidden></div>
+</header>
+
+<section id="intro" class="sheet" aria-labelledby="t1">
+  <h1 id="t1">겨를의 결</h1>
+  <p class="lead">스쳐 지나가는 찰나의 선택들 속에서, 나도 몰랐던 나의 결을 발견하는 시간</p>
+  <p class="how">화면 아래에 이미지들이 나타납니다.</p>
+  <p class="how">순간적으로 더 끌리는 쪽을 눌러 주세요.</p>
+  <p class="how">열네 번의 선택이 쌓이는 동안, 당신의 취향을 더욱 구체적으로 보여줍니다.</p>
+  <button id="start" class="btn" type="button">시작</button>
+</section>
+
+<section id="panel" class="sheet" hidden aria-live="polite">
+  <p class="ask">지금, 더 끌리는 쪽</p>
+  <div class="timer wait" aria-hidden="true"><i></i></div>
+  <div id="opts" class="opts"></div>
+</section>
+
+<section id="result" class="sheet" hidden aria-labelledby="rTitle">
+  <h2 id="rTitle"></h2>
+  <p class="sub">열네 번의 선택에서 읽어 낸 당신의 결입니다.</p>
+  <canvas id="card" aria-label="나의 결 카드"></canvas>
+  <div class="saves">
+    <button id="saveCard" class="btn" type="button">카드 저장</button>
+    <button id="savePhone" class="btn ghost" type="button">폰 배경화면</button>
+    <button id="savePc" class="btn ghost" type="button">PC 배경화면</button>
+    <button id="saveVideo" class="btn ghost" type="button">움직이는 영상</button>
+  </div>
+  <p id="note"></p>
+  <details id="more">
+    <summary>선택이 어떻게 결을 만들었나</summary>
+    <canvas id="gyeol" aria-label="내 선택으로 그린 나의 결"></canvas>
+    <div id="chips" class="chips"></div>
+    <div id="bars" class="bars"></div>
+  </details>
+  <div class="actions">
+    <button id="again" class="btn ghost" type="button">다시 해보기</button>
+    <a id="survey" class="btn ghost" href="#" target="_blank" rel="noopener" hidden>소감 남기기</a>
+    <button id="hide" class="btn ghost" type="button">작품만 보기</button>
+  </div>
+  <p id="msg" role="status"></p>
+</section>
+<button id="peek" class="btn" type="button" hidden>결과 보기</button>
+
+<script src="js/config.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/rounds.js"></script>
+<script src="js/app.js"></script>
+<script src="js/result.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
