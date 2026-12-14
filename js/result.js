@@ -1,4 +1,4 @@
-/* result.js — 결과 화면, 결 카드·배경화면·영상 저장, 소감 기록, SNS 공유 */
+/* result.js — 결과 화면, 결 카드·배경화면·영상 저장, SNS 공유 */
 'use strict';
 /* ---------- result ---------- */
 function colorName(p){
@@ -128,13 +128,13 @@ function finish(){
   cardSeed=hashStr(picks.map(q=>q.name).join('|'))||7;
   $('more').open=false;
 
+  // 설문 링크는 index.html에 실제 <a href>로 적혀 있다 (미니앱은 파일에 적힌 링크만 연다).
+  // 설정이 다를 때만 바꿔 끼우고, 비어 있으면 배너를 숨긴다.
   const sv=$('survey');
-  if(FORM_URL){sv.href=FORM_URL;sv.hidden=false;}else{sv.hidden=true;}
+  if(FORM_URL){if(sv.getAttribute('href')!==FORM_URL)sv.setAttribute('href',FORM_URL);sv.hidden=false;}
+  else{sv.hidden=true;}
 
-  $('noteState').textContent='';
-  $('noteInput').value='';
   $('shareHelp').textContent='스토리용 이미지와 결과 요약을 바로 넘길 수 있어요.';
-  renderNoteLog();
 
   requestAnimationFrame(function(){drawGyeolFit();renderPreview();});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(armShare,armShare);
@@ -297,14 +297,6 @@ function buildStory(W,H){
     x.fillStyle=ink;x.fillText(label,cx+19*s,cy+chipH/2+chipF*.34);
     cx+=w+Math.round(12*s);
   });
-  by=cy-Math.round(34*s);
-
-  const note=($('noteInput')&&$('noteInput').value||'').trim();
-  if(note){
-    x.font='400 '+Math.round(32*s)+'px '+SERIF;x.fillStyle=ink;
-    const nl=wrapText(x,'“'+note+'”',maxW,2),nlh=Math.round(46*s);
-    for(let i=nl.length-1;i>=0;i--){x.fillText(nl[i],pad,by);by-=nlh;}
-  }
   return c;
 }
 
@@ -365,51 +357,10 @@ $('savePhone').addEventListener('click',function(){doSave(this,'폰 배경화면
 $('savePc').addEventListener('click',function(){doSave(this,'PC 배경화면',function(){return artCanvas(1920,1080,150);},'gyeol-wallpaper-pc.png');});
 $('saveVideo').addEventListener('click',function(){saveVideo(this);});
 
-/* ---------- 소감 기록 ---------- */
-const NOTE_KEY='gyeol.notes.v1';
-function readNotes(){
-  try{const a=JSON.parse(localStorage.getItem(NOTE_KEY)||'[]');return Array.isArray(a)?a:[];}catch(e){return [];}
-}
-function writeNotes(a){try{localStorage.setItem(NOTE_KEY,JSON.stringify(a.slice(0,12)));}catch(e){}}
-function fmtDate(iso){
-  const d=new Date(iso);
-  if(isNaN(d.getTime()))return '';
-  return (d.getMonth()+1)+'월 '+d.getDate()+'일';
-}
-function renderNoteLog(){
-  const log=$('noteLog');
-  if(!log)return;
-  const arr=readNotes();
-  log.innerHTML='';
-  if(!arr.length){log.hidden=true;return;}
-  log.hidden=false;
-  arr.slice(0,3).forEach(function(n){
-    const li=document.createElement('li');
-    li.textContent=(fmtDate(n.date)?fmtDate(n.date)+' · ':'')+'“'+n.text+'”';
-    log.appendChild(li);
-  });
-}
-$('saveNote').addEventListener('click',function(){
-  const t=$('noteInput').value.trim();
-  if(!t){$('noteState').textContent='한 줄 소감을 먼저 적어 주세요.';return;}
-  const arr=readNotes();
-  arr.unshift({date:new Date().toISOString(),text:t,title:titleText});
-  writeNotes(arr);renderNoteLog();
-  $('noteState').textContent='기록했어요. 이 기기에 남아 있어요.';
-  armShare();
-});
-$('copyNote').addEventListener('click',function(){
-  const t=$('noteInput').value.trim();
-  if(!t){$('noteState').textContent='한 줄 소감을 먼저 적어 주세요.';return;}
-  copyText(t).then(function(ok){
-    $('noteState').textContent=ok?'소감을 복사했어요.':'복사하지 못했어요. 직접 선택해 복사해 주세요.';
-  });
-});
 /* ---------- 공유 (인스타그램 스토리 · 카카오톡) ---------- */
 let shareFile=null,shareBuilding=null;
 function shareText(){
-  const note=($('noteInput').value||'').trim();
-  return '겨를의 결 · '+titleText+'\n'+storyText()+(note?'\n“'+note+'”':'');
+  return '겨를의 결 · '+titleText+'\n'+storyText();
 }
 function shareClip(){return shareText()+'\n'+SITE_URL;}
 function copyText(t){
@@ -486,11 +437,3 @@ async function shareTo(kind){
 }
 $('shareStory').addEventListener('click',function(){shareTo('story');});
 $('shareKakao').addEventListener('click',function(){shareTo('kakao');});
-// 소감을 고치면 스토리 이미지에도 그 문장이 들어가도록 다시 만든다
-(function(){
-  let timer=null;
-  $('noteInput').addEventListener('input',function(){
-    clearTimeout(timer);
-    timer=setTimeout(function(){if(phase==='result')armShare();},700);
-  });
-})();

@@ -29,29 +29,19 @@
 </header>
 
 <section id="intro" class="sheet" aria-labelledby="t1">
-  <p class="eyebrow">Interactive Art · 2026</p>
   <h1 id="t1">겨를의 결</h1>
   <p class="lead">스쳐 지나가는 찰나의 선택들 속에서,<br>나도 몰랐던 나의 결을 발견하는 시간</p>
 
-  <div class="introGuide">
-    <p>화면 아래에 이미지들이 나타납니다.</p>
-    <p>순간적으로 더 끌리는 쪽을 눌러 주세요.</p>
-    <p>일곱 번의 선택이 쌓이는 동안,<br class="narrow"> 당신의 취향을 더욱 구체적으로 보여줍니다.</p>
-  </div>
-
   <div class="introFoot">
-    <div class="footLeft">
-      <button id="start" class="btn start" type="button">
-        <span>시작</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-      </button>
-      <p class="credit">이루나 · 아트&테크놀로지 · Creative Capstone Project I</p>
+    <div class="introGuide">
+      <p>화면 아래에 이미지들이 나타납니다.</p>
+      <p>순간적으로 더 끌리는 쪽을 눌러 주세요.</p>
+      <p>일곱 번의 선택이 쌓이는 동안,<br class="narrow"> 당신의 취향을 더욱 구체적으로 보여줍니다.</p>
     </div>
-    <div class="sampleStrip" aria-hidden="true">
-      <img src="images/sample-card-1.png" alt="">
-      <img src="images/sample-card-2.png" alt="">
-      <img src="images/sample-card-3.png" alt="">
-    </div>
+    <button id="start" class="btn start" type="button">
+      <span>시작</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+    </button>
   </div>
 </section>
 
@@ -78,18 +68,6 @@
   </div>
   <p id="note"></p>
 
-  <section class="block reflect" aria-labelledby="reflectTitle">
-    <p class="blockTitle" id="reflectTitle">오늘 발견한 나의 결에, 한 줄</p>
-    <label class="srOnly" for="noteInput">소감 한 줄</label>
-    <textarea id="noteInput" rows="2" maxlength="140" placeholder="예: 오늘은 이상하게도, 안개 같은 저녁이 좋았다."></textarea>
-    <div class="reflectRow">
-      <button id="saveNote" class="btn ghost small" type="button">기록 남기기</button>
-      <button id="copyNote" class="btn ghost small" type="button">복사</button>
-      <span id="noteState" role="status"></span>
-    </div>
-    <ul id="noteLog" class="noteLog" hidden></ul>
-  </section>
-
   <details id="more">
     <summary>선택이 어떻게 결을 만들었나</summary>
     <canvas id="gyeol" aria-label="내 선택으로 그린 나의 결"></canvas>
@@ -100,17 +78,27 @@
   <section class="block share" aria-labelledby="shareTitle">
     <p class="blockTitle" id="shareTitle">이 결을 나누기</p>
     <div class="shareRow">
-      <button id="shareStory" class="btn ghost" type="button">인스타그램 스토리</button>
-      <button id="shareKakao" class="btn ghost" type="button">카카오톡 공유</button>
+      <button id="shareStory" class="shareIcon" type="button" aria-label="인스타그램 스토리로 공유" title="인스타그램 스토리로 공유">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5.2"/>
+          <circle cx="12" cy="12" r="4.1"/>
+          <circle class="dot" cx="17.15" cy="6.9" r="1.15"/>
+        </svg>
+      </button>
+      <button id="shareKakao" class="shareIcon" type="button" aria-label="카카오톡으로 공유" title="카카오톡으로 공유">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="solid" d="M12 3C6.48 3 2 6.36 2 10.5c0 2.62 1.9 4.92 4.76 6.24-.2.72-.73 2.63-.84 3.04-.14.51.18.5.38.36.16-.11 2.55-1.73 3.58-2.43.7.1 1.42.15 2.12.15 5.52 0 10-3.36 10-7.5S17.52 3 12 3z"/>
+        </svg>
+      </button>
     </div>
     <p id="shareHelp" class="shareHelp" role="status">스토리용 이미지와 결과 요약을 바로 넘길 수 있어요.</p>
   </section>
 
-  <a id="survey" class="surveyCard" href="#" target="_blank" rel="noopener">
-    <svg class="surveyArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  <a id="survey" class="surveyCard" href="https://smore.im/form/GrUY7zs4Zw" target="_blank" rel="noopener noreferrer" aria-label="설문 참여 — 새 탭에서 열기">
     <span class="surveyKicker">설문 참여</span>
     <strong>이 작품은 어떻게 느껴지셨나요?</strong>
-    <span class="surveyText">1분 남짓의 설문이 졸업작품을 다듬는 데 큰 힘이 됩니다.<em>새 탭에서 열기 ↗</em></span>
+    <span class="surveyText">2분 정도의 짧은 설문으로 더 나은 작품을 완성하는 데 큰 힘이 됩니다.</span>
+    <svg class="surveyArrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
   </a>
 
   <div class="actions">

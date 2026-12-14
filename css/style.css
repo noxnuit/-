@@ -48,11 +48,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:4
 
 /* ---------- intro (랜딩) ---------- */
 #intro{top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100% - 28px));
-  padding:clamp(26px,3.6vw,42px) clamp(22px,3.8vw,44px) clamp(24px,3.2vw,36px);
+  padding:clamp(30px,4vw,46px) clamp(22px,3.8vw,44px) clamp(24px,3.2vw,34px);
   max-height:calc(100% - 24px);overflow:auto;border-radius:26px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 26px 70px -30px rgba(16,20,26,.45)}
-#intro .eyebrow{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);
-  margin:0 0 clamp(12px,1.8vw,18px);opacity:.85}
 #intro h1{font-family:var(--serif);font-weight:700;font-size:clamp(38px,6.4vw,62px);line-height:1.02;
   letter-spacing:-.04em;margin:0}
 #intro .lead{font-family:var(--serif);font-size:clamp(16.5px,2.2vw,20.5px);line-height:1.72;
@@ -60,27 +58,22 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:4
 #intro .introGuide .narrow{display:none}
 @media (max-width:480px){#intro .introGuide .narrow{display:inline}}
 
-/* 서브카피 ↔ 안내문 사이는 넉넉히, 안내문 줄끼리는 촘촘하게 */
-#intro .introGuide{margin-top:clamp(32px,4.6vw,52px);padding-top:clamp(14px,2vw,20px);
-  border-top:1px solid var(--hair);max-width:100%}
+/* 안내문과 시작 버튼을 한 줄에 두어(데스크톱) 카드 아래쪽을 단정하게 채운다.
+   서브카피 ↔ 이 줄 사이는 넉넉히, 안내문 줄끼리는 촘촘하게. */
+#intro .introFoot{margin-top:clamp(30px,4.4vw,46px);padding-top:clamp(16px,2.2vw,22px);
+  border-top:1px solid var(--hair);display:flex;align-items:flex-end;justify-content:space-between;
+  gap:clamp(18px,3.4vw,34px)}
+#intro .introGuide{max-width:100%}
 #intro .introGuide p{margin:0;font-size:13px;line-height:1.55;letter-spacing:-.005em;color:var(--ink-2)}
 #intro .introGuide p+p{margin-top:1px}
 @media (max-width:420px){#intro .introGuide p{font-size:12.5px}}
-
-#intro .sampleStrip{display:flex;gap:9px;align-items:flex-end}
-#intro .sampleStrip img{height:clamp(54px,11vw,92px);width:auto;border-radius:9px;
-  border:1px solid var(--hair);opacity:.92;filter:saturate(.94)}
-@media (max-width:360px){#intro .sampleStrip img{height:44px}}
-
-#intro .introFoot{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(16px,3vw,28px);
-  flex-wrap:wrap;margin-top:clamp(22px,3vw,32px)}
-#intro .footLeft{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
-#intro .credit{font-size:11px;letter-spacing:.01em;color:var(--ink-2);margin:0;opacity:.8}
 @media (max-width:599px){
-  #intro .introFoot{flex-direction:column-reverse;align-items:flex-start;gap:20px}
+  #intro .introFoot{flex-direction:column;align-items:stretch;gap:22px}
 }
-.btn.start{display:inline-flex;align-items:center;gap:12px;padding:14px 24px 14px 26px;font-size:14.5px;
-  letter-spacing:.02em;box-shadow:0 12px 26px -14px rgba(16,20,26,.65);transition:transform .25s,box-shadow .25s,gap .25s}
+.btn.start{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:14px 24px 14px 26px;
+  font-size:14.5px;letter-spacing:.02em;white-space:nowrap;flex:0 0 auto;
+  box-shadow:0 12px 26px -14px rgba(16,20,26,.65);transition:transform .25s,box-shadow .25s,gap .25s}
+@media (max-width:599px){.btn.start{width:100%}}
 .btn.start svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
 @media (hover:hover){.btn.start:hover{transform:translateY(-1px);box-shadow:0 16px 30px -16px rgba(16,20,26,.7);gap:15px}}
 
@@ -152,28 +145,30 @@ a.btn{text-decoration:none;display:inline-block;line-height:1}
 /* 결과 화면의 추가 블록 */
 .block{margin:16px 0 0;padding-top:16px;border-top:1px solid var(--hair)}
 .blockTitle{font-family:var(--serif);font-weight:700;font-size:14.5px;letter-spacing:-.01em;margin:0 0 10px}
-#noteInput{width:100%;box-sizing:border-box;min-height:62px;resize:vertical;border:1px solid var(--line);
-  border-radius:13px;background:rgba(255,255,255,.22);color:var(--ink);
-  font:400 14px/1.65 var(--sans);padding:11px 13px;letter-spacing:-.005em}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #noteInput{background:rgba(255,255,255,.05)}}
-#noteInput::placeholder{color:var(--ink-2);opacity:.62}
-#noteInput:focus{outline:none;border-color:var(--ink);background:rgba(255,255,255,.34)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #noteInput:focus{background:rgba(255,255,255,.09)}}
-.reflectRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
-#noteState{font-size:12px;color:var(--ink-2)}
-.noteLog{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:5px}
-.noteLog li{font-family:var(--serif);font-size:13px;line-height:1.6;color:var(--ink-2)}
-.shareRow{display:flex;flex-wrap:wrap;gap:8px}
-.shareHelp{font-size:12.5px;line-height:1.6;color:var(--ink-2);margin:10px 0 0;min-height:1.2em}
-.surveyCard{position:relative;display:block;margin:18px 0 0;padding:17px 18px 16px;border-radius:18px;text-decoration:none;color:inherit;
-  border:1px solid var(--line);background:linear-gradient(140deg,rgba(255,255,255,.42),rgba(255,255,255,.12));
+/* 공유 — 아이콘 버튼 */
+.shareRow{display:flex;flex-wrap:wrap;gap:10px}
+.shareIcon{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;
+  border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;
+  transition:border-color .25s,background .25s,transform .25s}
+.shareIcon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round;display:block}
+.shareIcon svg .dot{fill:currentColor;stroke:none}
+.shareIcon svg .solid{fill:currentColor;stroke:none}
+@media (hover:hover){.shareIcon:hover{border-color:var(--ink);background:rgba(255,255,255,.28);transform:translateY(-1px)}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .shareIcon:hover{background:rgba(255,255,255,.08)}}
+.shareIcon:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.shareHelp{font-size:12.5px;line-height:1.6;color:var(--ink-2);margin:11px 0 0;min-height:1.2em}
+
+/* 설문 배너 — 화살표는 우측 하나만 */
+.surveyCard{position:relative;display:block;margin:18px 0 0;padding:16px 54px 16px 18px;border-radius:16px;
+  text-decoration:none;color:inherit;border:1px solid var(--line);background:rgba(255,255,255,.34);
   transition:transform .25s,border-color .25s,background .25s}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .surveyCard{background:linear-gradient(140deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}}
-@media (hover:hover){.surveyCard:hover{transform:translateY(-2px);border-color:var(--ink)}}
-.surveyCard .surveyArrow{position:absolute;right:17px;top:17px;width:16px;height:16px;fill:none;
-  stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:opacity .25s,transform .25s}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .surveyCard{background:rgba(255,255,255,.06)}}
+@media (hover:hover){.surveyCard:hover{transform:translateY(-1px);border-color:var(--ink);background:rgba(255,255,255,.46)}}
+@media (hover:hover) and (prefers-color-scheme: dark){:root:not([data-theme="light"]) .surveyCard:hover{background:rgba(255,255,255,.09)}}
+.surveyCard .surveyArrow{position:absolute;right:17px;top:50%;margin-top:-8px;width:16px;height:16px;fill:none;
+  stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.5;transition:opacity .25s,transform .25s}
 @media (hover:hover){.surveyCard:hover .surveyArrow{opacity:.9;transform:translate(1px,-1px)}}
-.surveyCard .surveyKicker{display:inline-block;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin:0 0 7px}
-.surveyCard strong{display:block;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:-.012em;margin:0 0 6px}
+.surveyCard .surveyKicker{display:inline-block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.surveyCard strong{display:block;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:-.012em;margin:0 0 5px}
 .surveyCard .surveyText{display:block;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
-.surveyCard .surveyText em{display:inline-block;margin-left:6px;font-style:normal;color:var(--ink);border-bottom:1px solid var(--line)}

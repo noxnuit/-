@@ -5,19 +5,19 @@
 // hint = 첫 단계 이후 선택지 위에 아주 작게 남는 시적 키워드 (2~3단어)
 const ROUNDS=[
   {key:'palette',el:'색감',label:'색의 기운',hint:'색감',show:3,opts:[
-    {name:'안개빛',set:{hue:208,sat:.34,light:.68,spread:30}},
-    {name:'노을빛',set:{hue:14,sat:.84,light:.55,spread:60}},
-    {name:'이끼빛',set:{hue:108,sat:.42,light:.38,spread:40}},
-    {name:'먹빛',set:{hue:262,sat:.20,light:.30,spread:20}},
-    {name:'바다빛',set:{hue:188,sat:.62,light:.46,spread:35}},
-    {name:'복사꽃빛',set:{hue:338,sat:.52,light:.72,spread:40}},
-    {name:'호박빛',set:{hue:38,sat:.78,light:.50,spread:25}}]},
+    {name:'안개빛',set:{hue:208,sat:.46,light:.72,spread:30}},
+    {name:'노을빛',set:{hue:14,sat:.86,light:.58,spread:60}},
+    {name:'이끼빛',set:{hue:108,sat:.54,light:.44,spread:40}},
+    {name:'먹빛',set:{hue:262,sat:.26,light:.34,spread:20}},
+    {name:'바다빛',set:{hue:188,sat:.74,light:.50,spread:35}},
+    {name:'복사꽃빛',set:{hue:338,sat:.66,light:.76,spread:40}},
+    {name:'호박빛',set:{hue:38,sat:.82,light:.54,spread:25}}]},
   {key:'mood',el:'분위기',label:'분위기',hint:'번짐 / 경계의 깊이',show:3,opts:[
-    {name:'고요한',set:{bgDark:.15,soft:.78,flow:.10,grain:.12}},
-    {name:'몽환적인',set:{bgDark:.52,soft:.95,flow:.34,grain:.26}},
-    {name:'팽팽한',set:{bgDark:.90,soft:.06,flow:.88,grain:.85}},
-    {name:'포근한',set:{bgDark:.30,soft:.90,flow:.24,grain:.38}},
-    {name:'담담한',set:{bgDark:.40,soft:.44,flow:.52,grain:.52}}]},
+    {name:'고요한',set:{bgDark:.10,soft:.78,flow:.10,grain:.04}},
+    {name:'몽환적인',set:{bgDark:.44,soft:.95,flow:.34,grain:.14}},
+    {name:'팽팽한',set:{bgDark:.88,soft:.06,flow:.88,grain:.72}},
+    {name:'포근한',set:{bgDark:.18,soft:.90,flow:.24,grain:.16}},
+    {name:'담담한',set:{bgDark:.26,soft:.44,flow:.52,grain:.22}}]},
   {key:'form',el:'표현 방식',label:'형태',hint:'형태 / 결의 윤곽',show:3,opts:[
     {name:'둥근 알갱이',set:{formO:.9,formL:.05,formS:.05}},
     {name:'흐르는 선',set:{formO:.05,formL:.9,formS:.05}},
