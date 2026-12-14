@@ -140,8 +140,46 @@ function finish(){
 
   $('shareHelp').textContent='스토리용 이미지와 결과 요약을 바로 넘길 수 있어요.';
 
-  requestAnimationFrame(function(){drawGyeolFit();renderPreview();});
+  const atok=++archiveSession;
+  requestAnimationFrame(function(){drawGyeolFit();renderPreview();sendArchive(atok);});
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(armShare,armShare);
+}
+
+/* ---------- 아카이빙 (구글 시트 + 드라이브, js/config.js의 ARCHIVE_URL) ---------- */
+// 결과가 완성된 순간 결 카드 PNG와 선택 내역을 조용히 한 번 보낸다.
+// 보내지 못해도 화면·저장·공유 동작에는 전혀 영향이 없다.
+let archiveSession=0,archiveSent=0;
+function sendArchive(token){
+  if(token!==archiveSession||archiveSent===token)return;
+  if(typeof ARCHIVE_URL==='undefined'||!ARCHIVE_URL)return;
+  archiveSent=token;
+  setTimeout(function(){
+    try{
+      const cv=buildCard(1080,1350,150);
+      if(!cv.toBlob)return;
+      cv.toBlob(function(b){
+        if(!b)return;
+        const fr=new FileReader();
+        fr.onload=function(){
+          try{
+            const b64=String(fr.result).replace(/^data:[^,]*,/,'');
+            const body=JSON.stringify({
+              nickname:nickname||'',
+              title:titleText||'',
+              tags:tagList.slice(),
+              picks:picks.map(function(q){return q.name;}),
+              imageBase64:b64
+            });
+            // keepalive는 본문 64KB까지만 허용되므로 카드 이미지(base64)가 큰 경우엔 일반 요청으로 보낸다.
+            fetch(ARCHIVE_URL,{method:'POST',mode:'no-cors',keepalive:body.length<60000,
+              headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).catch(function(){});
+          }catch(e){}
+        };
+        fr.onerror=function(){};
+        fr.readAsDataURL(b);
+      },'image/png');
+    }catch(e){}
+  },800);
 }
 
 /* ---------- 결 카드 · 배경화면 · 영상 ---------- */
