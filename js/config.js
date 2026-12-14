@@ -4,5 +4,4 @@
 const FORM_URL='https://smore.im/form/GrUY7zs4Zw';
 // 공유할 때 함께 넘기는 주소 (GitHub Pages)
 const SITE_URL='https://noxnuit.github.io/CCP/';
-// 결과 카드·공유 문구에 쓰는 이름
-const MAKER='이루나';
+// 카드·스토리 이미지에 새기는 이름은 첫 화면에서 입력한 닉네임을 씁니다(js/app.js).

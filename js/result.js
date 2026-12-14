@@ -29,6 +29,8 @@ const AXES=[['sat','차분','선명','색감'],
   ['flow','잔잔','격렬','표현 방식'],['trail','금방','오래','표현 방식']];
 
 let titleText='',tagList=[];
+// 닉네임이 있으면 그 이름의 결로, 없으면 '나의 결'로 부른다.
+function myGyeol(){return nickname?nickname+'님의 결':'나의 결';}
 function buildSummary(){
   const p=profile;
   const verb=p.soft>.62?'번지는':p.soft<.38?'새겨지는':'흐르는';
@@ -36,6 +38,8 @@ function buildSummary(){
   const pre=p.bgDark>.66?'어둠 속, ':'';
   titleText=pre+[colorName(p)+'으로',adv,verb,'결'].filter(Boolean).join(' ');
   $('rTitle').textContent=titleText;
+  const eyebrowEl=$('rEyebrow');
+  if(eyebrowEl)eyebrowEl.textContent=myGyeol();
 
   const chips=tagList=[
     p.sat<.4?'차분한 색감':p.sat>.7?'선명한 색감':'적당한 채도',
@@ -209,7 +213,7 @@ function buildCard(W,H,frames){
   x.textBaseline='alphabetic';
   let y=H-pad;
   x.font='400 '+Math.round(24*s)+'px '+SANS;x.fillStyle=ink2;
-  x.fillText('겨를의 결 · Creative Capstone Project · '+MAKER,pad,y);
+  x.fillText(nickname?'겨를의 결 · '+nickname:'겨를의 결',pad,y);
   y-=Math.round(64*s);
   x.font='400 '+Math.round(31*s)+'px '+SERIF;x.fillStyle=ink;
   const sl=wrapText(x,storyText(),maxW,2),lh=Math.round(46*s);
@@ -231,7 +235,7 @@ function buildCard(W,H,frames){
   for(let i=tl.length-1;i>=0;i--){x.fillText(tl[i],pad,y);y-=tlh;}
   const firstBase=y+tlh;
   x.font='500 '+Math.round(26*s)+'px '+SANS;x.fillStyle=ink2;
-  x.fillText('나의 결',pad,firstBase-Math.round(92*s));
+  x.fillText(myGyeol(),pad,firstBase-Math.round(92*s));
   return c;
 }
 let previewToken=0;
@@ -269,7 +273,7 @@ function buildStory(W,H){
   const pad=Math.round(80*s),maxW=W-pad*2;
   x.textBaseline='alphabetic';
   x.font='500 '+Math.round(25*s)+'px '+SANS;x.fillStyle=ink2;
-  x.fillText('겨를의 결 · 나의 결',pad,Math.round(300*s));
+  x.fillText('겨를의 결 · '+myGyeol(),pad,Math.round(300*s));
 
   x.font='700 '+Math.round(94*s)+'px '+SERIF;x.fillStyle=ink;
   const tl=wrapText(x,titleText,maxW,2,true),tlh=Math.round(116*s);

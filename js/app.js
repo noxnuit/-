@@ -5,7 +5,8 @@ const $=id=>document.getElementById(id);
 const stage=$('stage'),grainEl=$('grain'),introEl=$('intro'),panelEl=$('panel'),resultEl=$('result'),
   optsEl=$('opts'),progEl=$('prog'),ticksEl=$('ticks'),stepNumEl=$('stepNum'),
   timerEl=panelEl.querySelector('.timer'),peekEl=$('peek'),msgEl=$('msg'),
-  askEl=panelEl.querySelector('.ask'),backEl=$('back');
+  askEl=panelEl.querySelector('.ask'),backEl=$('back'),
+  nameEl=$('name'),nameInputEl=$('nickname'),nameFormEl=$('nameForm');
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 노이즈 타일 (질감용)
@@ -45,6 +46,16 @@ requestAnimationFrame(loop);
 
 /* ---------- game flow ---------- */
 let phase='intro',round=-1,picks=[],snaps=[],t0=0,locked=true,deck=ROUNDS,flowTok=0;
+// 첫 화면에서 입력한 닉네임 — 결과 카드·스토리 이미지·결과 화면에만 쓰인다.
+let nickname='';
+const NAME_MAX=12;
+function cleanName(v){
+  const s=String(v==null?'':v)
+    .replace(/[\u0000-\u001f\u007f]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+  return Array.from(s).slice(0,NAME_MAX).join('');   // 이모지가 중간에 잘리지 않도록 글자 단위로 자른다
+}
 
 function setSet(o,p){return typeof o.set==='function'?o.set(p):o.set;}
 function optParams(o){return Object.assign({},profile,setSet(o,profile));}
@@ -138,7 +149,21 @@ function back(){
   showRound(r-1);
 }
 
+// 시작 → 을 누르면 1단계 전에 닉네임을 한 번 묻는다 (건너뛰어도 진행).
+function askName(){
+  phase='name';
+  flowTok++;
+  round=-1;locked=true;
+  introEl.hidden=true;resultEl.hidden=true;peekEl.hidden=true;panelEl.hidden=true;progEl.hidden=true;
+  nameInputEl.value=nickname||'';
+  nameEl.hidden=false;
+  if(!reduce){requestAnimationFrame(function(){try{nameInputEl.focus({preventScroll:true});}catch(e){}});}
+}
+
 function start(){
+  nickname=cleanName(nameInputEl?nameInputEl.value:nickname);
+  if(nameInputEl)nameInputEl.value=nickname;
+  nameEl.hidden=true;
   phase='play';
   profile=Object.assign({},DEFAULT);
   picks=[];
