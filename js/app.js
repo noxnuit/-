@@ -3,8 +3,9 @@
 /* ---------- DOM ---------- */
 const $=id=>document.getElementById(id);
 const stage=$('stage'),grainEl=$('grain'),introEl=$('intro'),panelEl=$('panel'),resultEl=$('result'),
-  optsEl=$('opts'),progEl=$('prog'),timerEl=panelEl.querySelector('.timer'),peekEl=$('peek'),
-  msgEl=$('msg'),askEl=panelEl.querySelector('.ask');
+  optsEl=$('opts'),progEl=$('prog'),ticksEl=$('ticks'),stepNumEl=$('stepNum'),
+  timerEl=panelEl.querySelector('.timer'),peekEl=$('peek'),msgEl=$('msg'),
+  askEl=panelEl.querySelector('.ask'),backEl=$('back');
 const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // 노이즈 타일 (질감용)
@@ -43,30 +44,41 @@ function loop(ts){
 requestAnimationFrame(loop);
 
 /* ---------- game flow ---------- */
-let phase='intro',round=-1,picks=[],t0=0,locked=true,deck=ROUNDS;
+let phase='intro',round=-1,picks=[],snaps=[],t0=0,locked=true,deck=ROUNDS,flowTok=0;
 
 function setSet(o,p){return typeof o.set==='function'?o.set(p):o.set;}
 function optParams(o){return Object.assign({},profile,setSet(o,profile));}
 
 function buildProg(){
-  progEl.innerHTML='';
-  ROUNDS.forEach(()=>progEl.appendChild(document.createElement('i')));
+  ticksEl.innerHTML='';
+  ROUNDS.forEach(()=>ticksEl.appendChild(document.createElement('i')));
 }
 function setProg(i){
-  Array.prototype.forEach.call(progEl.children,(el,k)=>el.classList.toggle('on',k<=i));
-  progEl.setAttribute('aria-label',(i+1)+' / '+ROUNDS.length);
+  Array.prototype.forEach.call(ticksEl.children,(el,k)=>el.classList.toggle('on',k<=i));
+  stepNumEl.textContent=(i+1)+' / '+ROUNDS.length;
+  progEl.setAttribute('aria-label','선택 '+(i+1)+' / '+ROUNDS.length);
 }
 
 function showRound(i){
+  flowTok++;
   round=i;locked=true;
+  snaps[i]=Object.assign({},profile);   // 이 단계에 들어올 때의 상태 (뒤로 가기용)
   const R=deck[i];
   optsEl.innerHTML='';optsEl.classList.remove('done');
   optsEl.style.setProperty('--n',R.opts.length);
   optsEl.setAttribute('data-n',R.opts.length);
   timerEl.classList.add('wait');
-  askEl.textContent='지금, 더 끌리는 쪽  ·  '+R.el+' / '+R.label;
+  // 1단계에서만 "지금, 더 끌리는 쪽"을 띄우고, 이후에는 시적 키워드만 작게 남긴다
+  if(i===0){
+    askEl.textContent='지금, 더 끌리는 쪽  ·  '+R.el;
+  }else{
+    askEl.textContent=R.hint||R.el;
+  }
+  askEl.classList.toggle('hint',i>0);
+  backEl.disabled=(i===0);
   setProg(i);
   const seed=101+i*17;
+  const tk=flowTok;
   let ready=0;
   R.opts.forEach((o,k)=>{
     const b=document.createElement('button');
@@ -78,7 +90,7 @@ function showRound(i){
     g.style.opacity=(prm.grain*0.55).toFixed(3);
     b.addEventListener('click',()=>choose(k,b));
     setTimeout(()=>{
-      if(round!==i)return;
+      if(tk!==flowTok)return;
       const r=b.getBoundingClientRect();
       const sc=makeScene(cv,seed);
       sc.resize(Math.max(60,r.width),Math.max(60,r.height),Math.min(window.devicePixelRatio||1,2));
@@ -101,7 +113,7 @@ function choose(k,b){
   const sec=(performance.now()-t0)/1000;
   // 망설임 없이 고를수록 그 선택이 조금 더 강하게 반영된다
   const w=clamp(1.15-sec/9,0.45,1);
-  const kk=0.62+0.38*w;
+  const kk=0.64+0.36*w;
   const set=setSet(o,profile);
   for(const key in set){
     profile[key]=(key==='hue')?lerpHue(profile[key],set[key],kk):lerp(profile[key],set[key],kk);
@@ -109,13 +121,28 @@ function choose(k,b){
   picks.push({key:R.key,el:R.el,label:R.label,name:o.name,sec:sec,keys:Object.keys(set)});
   burst=1;
   b.classList.add('picked');optsEl.classList.add('done');
-  setTimeout(()=>{if(round+1<ROUNDS.length)showRound(round+1);else finish();},520);
+  const tk=flowTok;
+  setTimeout(()=>{
+    if(tk!==flowTok)return;
+    if(round+1<ROUNDS.length)showRound(round+1);else finish();
+  },520);
+}
+
+// 최소한의 뒤로 가기 — 직전 선택을 점수·히스토리에서 깨끗이 되돌린다
+function back(){
+  if(phase!=='play'||round<=0)return;
+  const r=round;
+  profile=Object.assign({},snaps[r-1]);
+  picks.length=r-1;
+  snaps.length=r-1;
+  showRound(r-1);
 }
 
 function start(){
   phase='play';
   profile=Object.assign({},DEFAULT);
   picks=[];
+  snaps=[];
   deck=ROUNDS.map(function(R){return Object.assign({},R,{opts:pickSome(R.opts,R.show||R.opts.length)});});
   introEl.hidden=true;resultEl.hidden=true;peekEl.hidden=true;
   panelEl.hidden=false;progEl.hidden=false;
